@@ -68,4 +68,14 @@ The goal of this project is learning. The owner follows every step of developmen
 - Copy `.env.example` to `.env`. Never commit `.env`, keys or `*.tfstate`.
 - Formatting follows `.editorconfig` (2 spaces, 4 for Java/XML/SQL).
 
-<!-- TODO (Phase 1+): build, test and local run commands (Maven, Angular, docker-compose, minikube). -->
+## Commands
+
+Run from the repository root (`mise` puts the pinned Java and Maven on the `PATH`):
+
+```bash
+mvn verify                                  # build and run all tests
+mvn -pl services/core-api test              # core-api tests only
+mvn -pl services/core-api test -Dtest=ArchitectureTest   # architecture rules only
+```
+
+<!-- TODO: Angular, docker-compose and minikube commands as those phases start. -->
