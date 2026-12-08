@@ -1,0 +1,16 @@
+# Project tool versions (see docs/07-infrastructure.md).
+# Install everything: mise install
+
+[tools]
+java = "temurin-21"
+maven = "3.9"
+node = "24"
+"npm:@angular/cli" = "22"
+terraform = "1.17"
+minikube = "1.38"
+kubectl = "1.35"
+helm = "4"
+
+[env]
+# Loads variables from .env (not versioned) when entering the directory.
+_.file = ".env"
