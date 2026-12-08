@@ -14,7 +14,7 @@ Each phase ends with something working and demonstrable.
 - [x] Environment: `mise.toml`, `.gitignore`, `.editorconfig`, `.env.example`
 
 ## Phase 1: Domain (hexagonal, no infrastructure)
-- [ ] Multi-module Maven project
+- [x] Multi-module Maven project: root `pom.xml` aggregating `services/core-api` (the BFF joins in Phase 3)
 - [ ] Domain model with unit tests (BR01–BR09, BR14, BR20–BR23)
 - [ ] `RoomLayoutParser` (room layout as text → seats) with tests
 - [ ] Use cases and ports

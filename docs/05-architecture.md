@@ -176,7 +176,7 @@ flowchart LR
 
 ### Package structure (proposal)
 
-Modular monolith ([ADR 0010](adr/0010-modular-monolith-backend.md)): first by **module**, then by **hexagonal layer**.
+Modular monolith ([ADR 0010](adr/0010-modular-monolith-backend.md)): first by **module**, then by **hexagonal layer**. The `core-api` is a single Maven module; modules and layers are packages, and their boundaries are checked by ArchUnit, not by Maven.
 
 ```
 com.poltrona
