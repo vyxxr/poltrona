@@ -11,6 +11,7 @@ The [roadmap](docs/09-roadmap.md) is the source of truth for progress: the curre
 The goal of this project is learning. The owner follows every step of development, so the code must be easy for a human to read, understand and maintain.
 
 - **Small steps.** Do one thing at a time and stop for review before the next. Don't implement ahead of what was asked or of the current phase.
+- **Review before committing.** The owner analyzes and understands every implementation before it is committed. After each change, run the tests, leave it uncommitted, explain what changed and why, and wait. Commit only when the owner asks.
 - **Explain the why.** When introducing a pattern, library or non-obvious choice, say briefly why, linking the ADR when there is one.
 - **Atomic commits.** One logical change per commit, with few files. The code builds and tests pass at every commit. Don't mix refactoring, formatting and behavior changes.
 - **Commit with the `conventional-commit` skill.** Every commit in this repo is made through it (Conventional Commits format), never with a hand-written `git commit`.
