@@ -181,7 +181,7 @@ Modular monolith ([ADR 0010](adr/0010-modular-monolith-backend.md)): first by **
 ```
 com.poltrona
 ├── identity/                # users, guests, email verification, JWT issuing (RS256), JWKS
-├── catalog/                 # Movie, Cinema, Room, Seat, Showtime, ShowtimeSeat, RoomLayoutParser
+├── catalog/                 # Movie, Cinema, Room, Seat, Showtime, ShowtimeSeat, RoomLayoutParser, SeatUnavailableException
 │   └── adapter/out/movies/
 │       ├── tmdb/            # TmdbMovieCatalogProvider (ADR 0016)
 │       └── fixture/         # FixtureMovieCatalogProvider (no key, tests)
@@ -189,7 +189,7 @@ com.poltrona
 │   ├── domain/              # Plain Java: no Spring, no JPA, no AWS SDK
 │   │   ├── model/           # Reservation, ReservationStatus...
 │   │   ├── event/           # ReservationCreated, ReservationConfirmed...
-│   │   └── exception/       # SeatUnavailableException...
+│   │   └── exception/       # reservation rule violations
 │   ├── application/
 │   │   ├── port/in/         # CreateReservationUseCase, ExpireReservationUseCase...
 │   │   ├── port/out/        # ReservationRepository, SeatHoldPort, EventPublisher...
