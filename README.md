@@ -28,4 +28,4 @@ All documentation lives in [`docs/`](docs/README.md): requirements, domain, arch
 
 ✅ Phase 0 complete: documentation and project definition.
 
-🚧 Next: Phase 1, domain model ([roadmap](docs/09-roadmap.md)).
+🚧 In progress: Phase 1, domain and use cases ([roadmap](docs/09-roadmap.md)).
