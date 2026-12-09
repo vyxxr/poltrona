@@ -2,6 +2,7 @@ package com.poltrona.catalog.domain.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.tuple;
 
 import com.poltrona.catalog.domain.exception.InvalidRoomLayoutException;
 import org.junit.jupiter.api.Test;
@@ -14,10 +15,12 @@ class RoomLayoutParserTest {
     void placesEachSeatOnTheGrid() {
         Room room = parser.parse("Sala 1", "A  SS_S");
 
-        assertThat(room.seats()).containsExactly(
-                new Seat("A", 1, 1, 1, SeatType.STANDARD),
-                new Seat("A", 2, 1, 2, SeatType.STANDARD),
-                new Seat("A", 3, 1, 4, SeatType.STANDARD));
+        assertThat(room.seats())
+                .extracting(Seat::label, Seat::gridRow, Seat::gridColumn, Seat::type)
+                .containsExactly(
+                        tuple("A1", 1, 1, SeatType.STANDARD),
+                        tuple("A2", 1, 2, SeatType.STANDARD),
+                        tuple("A3", 1, 4, SeatType.STANDARD));
     }
 
     @Test

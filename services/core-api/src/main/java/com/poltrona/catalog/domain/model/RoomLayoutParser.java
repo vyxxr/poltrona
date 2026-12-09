@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * Reads a room layout written as text (ADR 0017), one line per row:
@@ -48,7 +49,7 @@ public class RoomLayoutParser {
         if (seats.isEmpty()) {
             throw new InvalidRoomLayoutException("Layout has no seats");
         }
-        return new Room(name, lines.size(), gridColumns, seats);
+        return new Room(UUID.randomUUID(), name, lines.size(), gridColumns, seats);
     }
 
     private List<Seat> parseRow(String row, int gridRow, String cells) {
@@ -56,7 +57,7 @@ public class RoomLayoutParser {
         for (int column = 0; column < cells.length(); column++) {
             char cell = cells.charAt(column);
             if (cell != AISLE) {
-                seats.add(new Seat(row, seats.size() + 1, gridRow, column + 1, seatType(cell)));
+                seats.add(new Seat(UUID.randomUUID(), row, seats.size() + 1, gridRow, column + 1, seatType(cell)));
             }
         }
         return seats;

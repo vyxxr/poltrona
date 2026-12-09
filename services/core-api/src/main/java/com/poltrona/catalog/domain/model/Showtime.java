@@ -1,0 +1,90 @@
+package com.poltrona.catalog.domain.model;
+
+import com.poltrona.shared.domain.Money;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
+
+public class Showtime {
+
+    /** BR20: trailers and cleaning between showtimes. */
+    private static final Duration BREAK_AFTER_MOVIE = Duration.ofMinutes(20);
+
+    private final UUID id;
+    private final UUID movieId;
+    private final UUID roomId;
+    private final Instant startsAt;
+    private final Instant endsAt;
+    private final ShowtimeFormat format;
+    private final AudioType audio;
+    private final Money price;
+    private final List<ShowtimeSeat> seats;
+
+    private Showtime(UUID id, UUID movieId, UUID roomId, Instant startsAt, Instant endsAt,
+                     ShowtimeFormat format, AudioType audio, Money price, List<ShowtimeSeat> seats) {
+        this.id = id;
+        this.movieId = movieId;
+        this.roomId = roomId;
+        this.startsAt = startsAt;
+        this.endsAt = endsAt;
+        this.format = format;
+        this.audio = audio;
+        this.price = price;
+        this.seats = List.copyOf(seats);
+    }
+
+    /** BR21: every seat in the room starts available. */
+    public static Showtime schedule(UUID movieId, Duration movieRuntime, Room room, Instant startsAt,
+                                    ShowtimeFormat format, AudioType audio, Money price) {
+        if (price.isZero()) {
+            throw new IllegalArgumentException("A showtime must have a price");
+        }
+        Instant endsAt = startsAt.plus(movieRuntime).plus(BREAK_AFTER_MOVIE);
+        List<ShowtimeSeat> seats = room.seats().stream()
+                .map(seat -> ShowtimeSeat.available(seat.id()))
+                .toList();
+        return new Showtime(UUID.randomUUID(), movieId, room.id(), startsAt, endsAt, format, audio, price, seats);
+    }
+
+    /** BR14: the half-price ticket (meia-entrada) costs half of the full price. */
+    public Money halfPrice() {
+        return price.half();
+    }
+
+    public UUID id() {
+        return id;
+    }
+
+    public UUID movieId() {
+        return movieId;
+    }
+
+    public UUID roomId() {
+        return roomId;
+    }
+
+    public Instant startsAt() {
+        return startsAt;
+    }
+
+    public Instant endsAt() {
+        return endsAt;
+    }
+
+    public ShowtimeFormat format() {
+        return format;
+    }
+
+    public AudioType audio() {
+        return audio;
+    }
+
+    public Money price() {
+        return price;
+    }
+
+    public List<ShowtimeSeat> seats() {
+        return seats;
+    }
+}
