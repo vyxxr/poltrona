@@ -208,6 +208,7 @@ com.poltrona
 ├── ticket/                  # PDF generation, S3, download
 ├── notification/            # emails (SMTP): tickets, registration verification
 └── shared/
+    ├── domain/              # Money and other value types used by several modules
     └── outbox/              # OutboxEvent, OutboxRelay (publishes to SQS/SNS)
 ```
 
