@@ -16,7 +16,7 @@ Each phase ends with something working and demonstrable.
 ## Phase 1: Domain (hexagonal, no infrastructure)
 - [x] Multi-module Maven project: root `pom.xml` aggregating `services/core-api` (the BFF joins in Phase 3)
 - [ ] Domain model with unit tests (BR01–BR09, BR14, BR20–BR23)
-- [ ] `RoomLayoutParser` (room layout as text → seats) with tests
+- [x] `RoomLayoutParser` (room layout as text → seats) with tests
 - [ ] Use cases and ports
 - [ ] In-memory adapters to test the use cases
 - [x] ArchUnit test for the dependency rules: layers, adapters and Stripe SDK (rules 1, 2, 3 and 6 of [05](05-architecture.md#dependency-rules-checked-by-archunit)); module boundaries (4) and the outbox rule (5) are added with the first code they apply to
