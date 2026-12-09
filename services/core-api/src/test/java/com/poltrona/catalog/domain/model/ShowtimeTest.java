@@ -45,6 +45,14 @@ class ShowtimeTest {
     }
 
     @Test
+    void isOpenForSalesOnlyBeforeItStarts() {
+        Showtime showtime = schedule(Money.ofCents(3600));
+
+        assertThat(showtime.isOpenForSalesAt(NINE_PM.minusSeconds(1))).isTrue();
+        assertThat(showtime.isOpenForSalesAt(NINE_PM)).isFalse();
+    }
+
+    @Test
     void rejectsAFreeShowtime() {
         assertThatThrownBy(() -> schedule(Money.ofCents(0)))
                 .isInstanceOf(IllegalArgumentException.class);

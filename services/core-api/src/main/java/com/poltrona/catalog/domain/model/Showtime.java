@@ -47,6 +47,11 @@ public class Showtime {
         return new Showtime(UUID.randomUUID(), movieId, room.id(), startsAt, endsAt, format, audio, price, seats);
     }
 
+    /** BR09: sales close when the showtime starts. */
+    public boolean isOpenForSalesAt(Instant now) {
+        return now.isBefore(startsAt);
+    }
+
     /** BR14: the half-price ticket (meia-entrada) costs half of the full price. */
     public Money halfPrice() {
         return price.half();
