@@ -219,7 +219,7 @@ Every module repeats the same `domain` / `application` / `adapter` structure.
 1. `domain` depends on no other package and no framework.
 2. `application` depends only on `domain`.
 3. `adapter` depends on `application` (ports) and `domain`; adapters do not depend on each other.
-4. A module only accesses another through its **public ports** or through **events**, never through its internal classes or tables.
+4. A module only accesses another through its **public ports** (`application.port.in`) or through **events** (`domain.event`), never through its internal classes or tables. `shared` is open to every module.
 5. No use case publishes directly to SQS/SNS: everything goes through the `EventPublisher` port, implemented by the Outbox.
 6. Only the Stripe adapter may depend on `com.stripe..`; domain and use cases depend on no payment SDK.
 

@@ -19,7 +19,7 @@ Each phase ends with something working and demonstrable.
 - [x] `RoomLayoutParser` (room layout as text → seats) with tests
 - [ ] Use cases and ports
 - [ ] In-memory adapters to test the use cases
-- [x] ArchUnit test for the dependency rules: layers, adapters and Stripe SDK (rules 1, 2, 3 and 6 of [05](05-architecture.md#dependency-rules-checked-by-archunit)); module boundaries (4) and the outbox rule (5) are added with the first code they apply to
+- [x] ArchUnit test for the dependency rules: layers, adapters and Stripe SDK and module boundaries (rules 1, 2, 3, 4 and 6 of [05](05-architecture.md#dependency-rules-checked-by-archunit)); the outbox rule (5) comes with the outbox in Phase 4
 
 ## Phase 2: Persistence and API
 - [ ] `docker-compose` with Postgres
