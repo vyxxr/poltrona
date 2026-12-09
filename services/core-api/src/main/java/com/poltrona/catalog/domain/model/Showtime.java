@@ -52,6 +52,13 @@ public class Showtime {
         return now.isBefore(startsAt);
     }
 
+    /** BR20: two showtimes in the same room cannot overlap. */
+    public boolean overlaps(Showtime other) {
+        return roomId.equals(other.roomId)
+                && startsAt.isBefore(other.endsAt)
+                && other.startsAt.isBefore(endsAt);
+    }
+
     /** BR14: the half-price ticket (meia-entrada) costs half of the full price. */
     public Money halfPrice() {
         return price.half();

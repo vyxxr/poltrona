@@ -53,6 +53,32 @@ class ShowtimeTest {
     }
 
     @Test
+    void overlapsAShowtimeInTheSameRoomThatStartsBeforeItEnds() {
+        Showtime ninePm = scheduleAt(room, NINE_PM);
+        Showtime elevenPm = scheduleAt(room, Instant.parse("2026-12-20T23:00:00Z"));
+
+        assertThat(ninePm.overlaps(elevenPm)).isTrue();
+        assertThat(elevenPm.overlaps(ninePm)).isTrue();
+    }
+
+    @Test
+    void doesNotOverlapAShowtimeThatStartsWhenItEnds() {
+        Showtime ninePm = scheduleAt(room, NINE_PM);
+        Showtime next = scheduleAt(room, ninePm.endsAt());
+
+        assertThat(ninePm.overlaps(next)).isFalse();
+    }
+
+    @Test
+    void showtimesInDifferentRoomsNeverOverlap() {
+        Room otherRoom = new RoomLayoutParser().parse("Sala 2", """
+                A  SS
+                """);
+
+        assertThat(scheduleAt(room, NINE_PM).overlaps(scheduleAt(otherRoom, NINE_PM))).isFalse();
+    }
+
+    @Test
     void rejectsAFreeShowtime() {
         assertThatThrownBy(() -> schedule(Money.ofCents(0)))
                 .isInstanceOf(IllegalArgumentException.class);
@@ -61,5 +87,10 @@ class ShowtimeTest {
     private Showtime schedule(Money price) {
         return Showtime.schedule(UUID.randomUUID(), Duration.ofMinutes(120), room, NINE_PM,
                 ShowtimeFormat.TWO_D, AudioType.SUBTITLED, price);
+    }
+
+    private Showtime scheduleAt(Room room, Instant startsAt) {
+        return Showtime.schedule(UUID.randomUUID(), Duration.ofMinutes(120), room, startsAt,
+                ShowtimeFormat.TWO_D, AudioType.SUBTITLED, Money.ofCents(3600));
     }
 }
