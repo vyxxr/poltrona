@@ -1,5 +1,8 @@
 package com.poltrona.catalog.domain.model;
 
+import com.poltrona.catalog.domain.exception.SalesClosedException;
+import com.poltrona.catalog.domain.exception.SeatNotInShowtimeException;
+import com.poltrona.catalog.domain.exception.SeatUnavailableException;
 import com.poltrona.shared.domain.Money;
 import java.time.Duration;
 import java.time.Instant;
@@ -45,6 +48,31 @@ public class Showtime {
                 .map(seat -> ShowtimeSeat.available(seat.id()))
                 .toList();
         return new Showtime(UUID.randomUUID(), movieId, room.id(), startsAt, endsAt, format, audio, price, seats);
+    }
+
+    /** BR09, BR02, BR01: holds every requested seat, or none if any of them cannot be held. */
+    public void hold(List<UUID> showtimeSeatIds, UUID reservationId, Instant now) {
+        if (!isOpenForSalesAt(now)) {
+            throw new SalesClosedException(id);
+        }
+        List<ShowtimeSeat> requestedSeats = showtimeSeatIds.stream().map(this::seat).toList();
+        requireAllAvailable(requestedSeats);
+        requestedSeats.forEach(seat -> seat.hold(reservationId));
+    }
+
+    private ShowtimeSeat seat(UUID showtimeSeatId) {
+        return seats.stream()
+                .filter(seat -> seat.id().equals(showtimeSeatId))
+                .findFirst()
+                .orElseThrow(() -> new SeatNotInShowtimeException(id, showtimeSeatId));
+    }
+
+    private static void requireAllAvailable(List<ShowtimeSeat> seats) {
+        for (ShowtimeSeat seat : seats) {
+            if (seat.status() != ShowtimeSeatStatus.AVAILABLE) {
+                throw new SeatUnavailableException(seat.id());
+            }
+        }
     }
 
     /** BR09: sales close when the showtime starts. */

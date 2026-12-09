@@ -3,15 +3,20 @@ package com.poltrona.catalog.domain.model;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.poltrona.catalog.domain.exception.SalesClosedException;
+import com.poltrona.catalog.domain.exception.SeatNotInShowtimeException;
+import com.poltrona.catalog.domain.exception.SeatUnavailableException;
 import com.poltrona.shared.domain.Money;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 class ShowtimeTest {
 
     private static final Instant NINE_PM = Instant.parse("2026-12-20T21:00:00Z");
+    private static final Instant ONE_HOUR_BEFORE = NINE_PM.minusSeconds(60 * 60);
 
     private final Room room = new RoomLayoutParser().parse("Sala 1", """
             A  SS_S
@@ -50,6 +55,66 @@ class ShowtimeTest {
 
         assertThat(showtime.isOpenForSalesAt(NINE_PM.minusSeconds(1))).isTrue();
         assertThat(showtime.isOpenForSalesAt(NINE_PM)).isFalse();
+    }
+
+    @Test
+    void holdsTheRequestedSeatsForTheReservation() {
+        Showtime showtime = schedule(Money.ofCents(3600));
+        ShowtimeSeat first = showtime.seats().get(0);
+        ShowtimeSeat second = showtime.seats().get(1);
+        UUID reservationId = UUID.randomUUID();
+
+        showtime.hold(List.of(first.id(), second.id()), reservationId, ONE_HOUR_BEFORE);
+
+        assertThat(first.reservationId()).contains(reservationId);
+        assertThat(second.reservationId()).contains(reservationId);
+        assertThat(showtime.seats().get(2).status()).isEqualTo(ShowtimeSeatStatus.AVAILABLE);
+    }
+
+    @Test
+    void cannotHoldSeatsAfterSalesClose() {
+        Showtime showtime = schedule(Money.ofCents(3600));
+        ShowtimeSeat seat = showtime.seats().get(0);
+
+        assertThatThrownBy(() -> showtime.hold(List.of(seat.id()), UUID.randomUUID(), NINE_PM))
+                .isInstanceOf(SalesClosedException.class);
+        assertThat(seat.status()).isEqualTo(ShowtimeSeatStatus.AVAILABLE);
+    }
+
+    @Test
+    void holdsNoSeatIfOneIsFromAnotherShowtime() {
+        Showtime showtime = schedule(Money.ofCents(3600));
+        ShowtimeSeat ownSeat = showtime.seats().get(0);
+        ShowtimeSeat otherShowtimeSeat = schedule(Money.ofCents(3600)).seats().get(0);
+
+        assertThatThrownBy(() -> showtime.hold(
+                List.of(ownSeat.id(), otherShowtimeSeat.id()), UUID.randomUUID(), ONE_HOUR_BEFORE))
+                .isInstanceOf(SeatNotInShowtimeException.class);
+        assertThat(ownSeat.status()).isEqualTo(ShowtimeSeatStatus.AVAILABLE);
+    }
+
+    @Test
+    void holdsNoSeatIfOneIsUnavailable() {
+        Showtime showtime = schedule(Money.ofCents(3600));
+        ShowtimeSeat free = showtime.seats().get(0);
+        ShowtimeSeat taken = showtime.seats().get(1);
+        showtime.hold(List.of(taken.id()), UUID.randomUUID(), ONE_HOUR_BEFORE);
+
+        assertThatThrownBy(() -> showtime.hold(List.of(free.id(), taken.id()), UUID.randomUUID(), ONE_HOUR_BEFORE))
+                .isInstanceOf(SeatUnavailableException.class);
+        assertThat(free.status()).isEqualTo(ShowtimeSeatStatus.AVAILABLE);
+    }
+
+    @Test
+    void wheelchairAndCompanionSeatsCanBeHeldByAnyBuyer() {
+        Showtime showtime = schedule(Money.ofCents(3600));
+        List<ShowtimeSeat> prioritySeats = seatsOfType(showtime, SeatType.WHEELCHAIR, SeatType.COMPANION);
+
+        showtime.hold(prioritySeats.stream().map(ShowtimeSeat::id).toList(), UUID.randomUUID(), ONE_HOUR_BEFORE);
+
+        assertThat(prioritySeats).hasSize(2)
+                .extracting(ShowtimeSeat::status)
+                .containsOnly(ShowtimeSeatStatus.HELD);
     }
 
     @Test
@@ -92,5 +157,15 @@ class ShowtimeTest {
     private Showtime scheduleAt(Room room, Instant startsAt) {
         return Showtime.schedule(UUID.randomUUID(), Duration.ofMinutes(120), room, startsAt,
                 ShowtimeFormat.TWO_D, AudioType.SUBTITLED, Money.ofCents(3600));
+    }
+
+    private List<ShowtimeSeat> seatsOfType(Showtime showtime, SeatType... types) {
+        List<UUID> seatIds = room.seats().stream()
+                .filter(seat -> List.of(types).contains(seat.type()))
+                .map(Seat::id)
+                .toList();
+        return showtime.seats().stream()
+                .filter(seat -> seatIds.contains(seat.seatId()))
+                .toList();
     }
 }

@@ -15,7 +15,7 @@ Each phase ends with something working and demonstrable.
 
 ## Phase 1: Domain (hexagonal, no infrastructure)
 - [x] Multi-module Maven project: root `pom.xml` aggregating `services/core-api` (the BFF joins in Phase 3)
-- [ ] Domain model with unit tests (BR01–BR09, BR14, BR20–BR23)
+- [x] Domain model with unit tests (BR01–BR09, BR14, BR20–BR23)
 - [x] `RoomLayoutParser` (room layout as text → seats) with tests
 - [ ] Use cases and ports
 - [ ] In-memory adapters to test the use cases
