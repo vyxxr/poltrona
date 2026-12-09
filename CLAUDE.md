@@ -4,7 +4,7 @@ Poltrona: movie ticketing with temporary seat holds. Study/portfolio project. Se
 
 ## Current state
 
-Phase 0 (definition) is done; no application code exists yet. Next is Phase 1: domain model, hexagonal, no infrastructure ([roadmap](docs/09-roadmap.md)). Check the roadmap before starting work so changes fit the current phase.
+The [roadmap](docs/09-roadmap.md) is the source of truth for progress: the current phase is the first one with unchecked items. Read it before starting work so changes fit that phase, and tick items off in the same commit that completes them.
 
 ## How we work
 
