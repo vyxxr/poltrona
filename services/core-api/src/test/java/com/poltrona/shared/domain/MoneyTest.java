@@ -14,6 +14,11 @@ class MoneyTest {
     }
 
     @Test
+    void addsAmounts() {
+        assertThat(Money.ofCents(3600).plus(Money.ofCents(1800))).isEqualTo(Money.ofCents(5400));
+    }
+
+    @Test
     void rejectsNegativeAmounts() {
         assertThatThrownBy(() -> Money.ofCents(-1)).isInstanceOf(IllegalArgumentException.class);
     }

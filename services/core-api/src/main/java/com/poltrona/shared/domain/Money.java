@@ -12,6 +12,10 @@ public record Money(long cents) {
         return new Money(cents);
     }
 
+    public Money plus(Money other) {
+        return new Money(cents + other.cents);
+    }
+
     /** BR14: rounds down to the cent. */
     public Money half() {
         return new Money(cents / 2);
