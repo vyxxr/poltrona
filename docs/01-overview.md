@@ -32,7 +32,7 @@ Build a cinema ticket reservation and sales system that solves these problems an
 1. Purchase **without login** (guest), providing only the email at payment; registration completed later
 2. Now-playing movies (from **TMDB**) and showtimes by cinema and date
 3. **Seat map** with the status of each seat for the showtime ([ADR 0017](adr/0017-grid-based-seat-map.md))
-4. Reservation of up to 4 seats, held for **10 minutes**, with a choice of **full price or half price** per seat
+4. Reservation of up to 8 seats, held for **10 minutes**, with a choice of **full price or half price** per seat
 5. Automatic expiration of unpaid reservations
 6. Card payment via **Stripe (test mode)**, with a fake gateway as an alternative
 7. PDF ticket generation, with download

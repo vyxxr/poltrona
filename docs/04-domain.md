@@ -17,7 +17,7 @@ Code and documentation are written in **English** ([ADR 0009](adr/0009-code-in-e
 | **Showtime seat** | `ShowtimeSeat` | Assento da sessão | A seat in a specific showtime, with its own status (`AVAILABLE`, `HELD`, `SOLD`) and `version` |
 | **Ticket type** | `TicketType` | Tipo de ingresso | `FULL` (full price, *inteira*) or `HALF` (half-price ticket, *meia-entrada*, 50%) |
 | **Reservation item** | `ReservationItem` | Item da reserva | One seat of the reservation, with the ticket type and the computed price |
-| **Reservation** | `Reservation` | Reserva | Temporary hold of 1 to 4 seats of a showtime for a buyer |
+| **Reservation** | `Reservation` | Reserva | Temporary hold of 1 to 8 seats of a showtime for a buyer |
 | **Hold deadline** | `expiresAt` | Prazo da reserva | When the reservation expires (creation + 10 min) |
 | **Payment** | `Payment` | Pagamento | Charge for a reservation at the gateway (Stripe); maps to a PaymentIntent |
 | **Authorization** | `authorize` | Autorização | The amount is held on the card but not yet charged |
@@ -129,7 +129,7 @@ classDiagram
     Room "1" --> "*" Showtime
     Showtime "1" --> "*" ShowtimeSeat
     Seat "1" --> "*" ShowtimeSeat
-    Reservation "1" --> "1..4" ReservationItem
+    Reservation "1" --> "1..8" ReservationItem
     ReservationItem "*" --> "1" ShowtimeSeat
     Reservation "1" --> "*" Payment
     Reservation "1" --> "*" Ticket
@@ -205,7 +205,7 @@ stateDiagram-v2
 | ID | Rule |
 |---|---|
 | BR01 | A seat can only be reserved if it is `AVAILABLE`. |
-| BR02 | A reservation has between 1 and 4 seats, all from the **same showtime**. |
+| BR02 | A reservation has between 1 and 8 seats, all from the **same showtime**. |
 | BR03 | A buyer (guest or user) has at most 1 `PENDING` reservation per showtime. |
 | BR04 | A reservation expires at `createdAt + 10 minutes`. |
 | BR05 | Only `PENDING` reservations **within the deadline** can start a payment or be cancelled. |

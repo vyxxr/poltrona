@@ -58,7 +58,7 @@ As a visitor, I want to see the room as a drawing and the status of each seat fo
 - [ ] The **screen** appears at the top; rows are identified by letter (A, B, C...) on the sides; aisles appear as empty spaces.
 - [ ] Each seat appears as **available**, **selected**, **held** or **sold**, with a legend.
 - [ ] **Wheelchair** and **companion** seats have their own icon; when selecting them, a priority-use notice appears (BR23).
-- [ ] The buyer selects up to **4 seats** by clicking; a fifth click shows the limit notice.
+- [ ] The buyer selects up to **8 seats** by clicking; a ninth click shows the limit notice.
 - [ ] A summary below the map lists the selected seats and the partial total.
 - [ ] The map is refreshed periodically, without reloading the page and without losing the selection (MVP: *polling*; future: SSE/WebSocket). If a selected seat becomes unavailable, it is removed from the selection with a notice.
 - [ ] Accessible: navigable by keyboard and screen reader (NFR41).
@@ -90,7 +90,7 @@ As a developer, I want showtimes generated automatically for the now-playing mov
 ### FR05: Reserve seats (M)
 As a buyer, I want to select seats and reserve them.
 - [ ] Only **available** seats can be reserved.
-- [ ] Maximum of **4 seats** per reservation.
+- [ ] Maximum of **8 seats** per reservation.
 - [ ] The reservation is **atomic**: if any seat is no longer available, none is reserved.
 - [ ] A buyer can have at most **1 pending reservation per showtime**.
 - [ ] Each seat in the reservation has a ticket type (full price/half price).
