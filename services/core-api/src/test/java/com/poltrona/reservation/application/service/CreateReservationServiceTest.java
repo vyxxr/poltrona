@@ -30,7 +30,7 @@ class CreateReservationServiceTest {
     private final UUID showtimeId = UUID.randomUUID();
 
     @Test
-    void createsAPendingReservationPricedByTheCatalocreatesAPendingReservationPricedByTheCatag() {
+    void createsAPendingReservationPricedByTheCatalog() {
         Reservation reservation = createAt(NOW, command(showtimeId,
                 new RequestedSeat(UUID.randomUUID(), TicketType.FULL),
                 new RequestedSeat(UUID.randomUUID(), TicketType.HALF)));
