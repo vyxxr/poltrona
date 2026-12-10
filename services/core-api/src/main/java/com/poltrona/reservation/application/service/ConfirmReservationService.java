@@ -18,19 +18,20 @@ public class ConfirmReservationService implements ConfirmReservationUseCase {
         this.seatSales = seatSales;
     }
 
-    /**
-     * BR11. A repeated confirmation does nothing. An expired or cancelled reservation is rejected,
-     * so the caller knows to cancel the payment authorization instead.
-     */
+    /** BR11. A repeated confirmation does nothing. */
     @Override
-    public void confirm(UUID reservationId) {
+    public boolean confirm(UUID reservationId) {
         Reservation reservation = reservations.findById(reservationId)
                 .orElseThrow(() -> new ReservationNotFoundException(reservationId));
         if (reservation.status() == ReservationStatus.CONFIRMED) {
-            return;
+            return true;
+        }
+        if (reservation.status() != ReservationStatus.PENDING) {
+            return false;
         }
         reservation.confirm();
         seatSales.sell(reservation.showtimeId(), reservation.id());
         reservations.save(reservation);
+        return true;
     }
 }

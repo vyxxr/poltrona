@@ -4,5 +4,6 @@ import java.util.UUID;
 
 public interface ConfirmReservationUseCase {
 
-    void confirm(UUID reservationId);
+    /** Returns false if the reservation was already expired or cancelled, so the payment must be cancelled. */
+    boolean confirm(UUID reservationId);
 }

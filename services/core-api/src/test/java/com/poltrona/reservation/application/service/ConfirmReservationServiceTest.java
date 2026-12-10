@@ -6,7 +6,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.poltrona.reservation.application.port.in.CreateReservationCommand;
 import com.poltrona.reservation.application.port.in.CreateReservationCommand.RequestedSeat;
 import com.poltrona.reservation.domain.exception.ReservationNotFoundException;
-import com.poltrona.reservation.domain.exception.ReservationStatusException;
 import com.poltrona.reservation.domain.model.Reservation;
 import com.poltrona.reservation.domain.model.ReservationStatus;
 import com.poltrona.reservation.domain.model.TicketType;
@@ -32,8 +31,9 @@ class ConfirmReservationServiceTest {
 
     @Test
     void confirmsAPendingReservation() {
-        service.confirm(reservation.id());
+        boolean confirmed = service.confirm(reservation.id());
 
+        assertThat(confirmed).isTrue();
         assertThat(reservation.status()).isEqualTo(ReservationStatus.CONFIRMED);
     }
 
@@ -48,17 +48,31 @@ class ConfirmReservationServiceTest {
     void confirmingTwiceDoesNothingTheSecondTime() {
         service.confirm(reservation.id());
 
-        service.confirm(reservation.id());
+        boolean confirmedAgain = service.confirm(reservation.id());
 
+        assertThat(confirmedAgain).isTrue();
         assertThat(reservation.status()).isEqualTo(ReservationStatus.CONFIRMED);
     }
 
     @Test
-    void rejectsAnExpiredReservation() {
+    void doesNotConfirmAnExpiredReservation() {
         reservation.expire(AFTER_DEADLINE);
 
-        assertThatThrownBy(() -> service.confirm(reservation.id()))
-                .isInstanceOf(ReservationStatusException.class);
+        boolean confirmed = service.confirm(reservation.id());
+
+        assertThat(confirmed).isFalse();
+        assertThat(reservation.status()).isEqualTo(ReservationStatus.EXPIRED);
+        assertThat(catalog.isSold(seatId)).isFalse();
+    }
+
+    @Test
+    void doesNotConfirmACancelledReservation() {
+        reservation.cancel(NOW);
+
+        boolean confirmed = service.confirm(reservation.id());
+
+        assertThat(confirmed).isFalse();
+        assertThat(reservation.status()).isEqualTo(ReservationStatus.CANCELLED);
         assertThat(catalog.isSold(seatId)).isFalse();
     }
 
