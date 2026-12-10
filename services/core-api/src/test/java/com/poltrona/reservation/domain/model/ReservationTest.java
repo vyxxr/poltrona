@@ -68,6 +68,17 @@ class ReservationTest {
     }
 
     @Test
+    void isOverdueOnlyWhenStillPendingAtTheDeadline() {
+        Reservation pending = hold(items(1));
+        Reservation cancelled = hold(items(1));
+        cancelled.cancel(BEFORE_DEADLINE);
+
+        assertThat(pending.isOverdueAt(BEFORE_DEADLINE)).isFalse();
+        assertThat(pending.isOverdueAt(DEADLINE)).isTrue();
+        assertThat(cancelled.isOverdueAt(DEADLINE)).isFalse();
+    }
+
+    @Test
     void buyerCanCancelBeforeTheDeadline() {
         Reservation reservation = hold(items(1));
 

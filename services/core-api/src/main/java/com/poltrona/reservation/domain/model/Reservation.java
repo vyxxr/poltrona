@@ -50,6 +50,11 @@ public class Reservation {
         return status == ReservationStatus.PENDING && now.isBefore(expiresAt);
     }
 
+    /** BR04: still pending at or after the deadline, so it is due to be expired. */
+    public boolean isOverdueAt(Instant now) {
+        return status == ReservationStatus.PENDING && !now.isBefore(expiresAt);
+    }
+
     /** BR05: only an active reservation can be cancelled. */
     public void cancel(Instant now) {
         if (!isActiveAt(now)) {
