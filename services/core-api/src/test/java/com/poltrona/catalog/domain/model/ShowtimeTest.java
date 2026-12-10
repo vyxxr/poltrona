@@ -148,6 +148,47 @@ class ShowtimeTest {
     }
 
     @Test
+    void sellsOnlyTheSeatsHeldByTheReservation() {
+        Showtime showtime = schedule(Money.ofCents(3600));
+        ShowtimeSeat mine = showtime.seats().get(0);
+        ShowtimeSeat someoneElses = showtime.seats().get(1);
+        UUID reservationId = UUID.randomUUID();
+        showtime.hold(List.of(mine.id()), reservationId, ONE_HOUR_BEFORE);
+        showtime.hold(List.of(someoneElses.id()), UUID.randomUUID(), ONE_HOUR_BEFORE);
+
+        showtime.sellSeatsOf(reservationId);
+
+        assertThat(mine.status()).isEqualTo(ShowtimeSeatStatus.SOLD);
+        assertThat(someoneElses.status()).isEqualTo(ShowtimeSeatStatus.HELD);
+    }
+
+    @Test
+    void sellingTwiceDoesNothingTheSecondTime() {
+        Showtime showtime = schedule(Money.ofCents(3600));
+        ShowtimeSeat seat = showtime.seats().get(0);
+        UUID reservationId = UUID.randomUUID();
+        showtime.hold(List.of(seat.id()), reservationId, ONE_HOUR_BEFORE);
+        showtime.sellSeatsOf(reservationId);
+
+        showtime.sellSeatsOf(reservationId);
+
+        assertThat(seat.status()).isEqualTo(ShowtimeSeatStatus.SOLD);
+    }
+
+    @Test
+    void releasingDoesNotFreeSoldSeats() {
+        Showtime showtime = schedule(Money.ofCents(3600));
+        ShowtimeSeat seat = showtime.seats().get(0);
+        UUID reservationId = UUID.randomUUID();
+        showtime.hold(List.of(seat.id()), reservationId, ONE_HOUR_BEFORE);
+        showtime.sellSeatsOf(reservationId);
+
+        showtime.releaseSeatsOf(reservationId);
+
+        assertThat(seat.status()).isEqualTo(ShowtimeSeatStatus.SOLD);
+    }
+
+    @Test
     void overlapsAShowtimeInTheSameRoomThatStartsBeforeItEnds() {
         Showtime ninePm = scheduleAt(room, NINE_PM);
         Showtime elevenPm = scheduleAt(room, Instant.parse("2026-12-20T23:00:00Z"));

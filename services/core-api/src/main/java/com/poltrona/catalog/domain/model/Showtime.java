@@ -67,6 +67,13 @@ public class Showtime {
                 .forEach(seat -> seat.release(reservationId));
     }
 
+    /** BR11: marks the seats held by a confirmed reservation as sold; does nothing if it holds none (repeated confirmation). */
+    public void sellSeatsOf(UUID reservationId) {
+        seats.stream()
+                .filter(seat -> seat.isHeldBy(reservationId))
+                .forEach(seat -> seat.sell(reservationId));
+    }
+
     private ShowtimeSeat seat(UUID showtimeSeatId) {
         return seats.stream()
                 .filter(seat -> seat.id().equals(showtimeSeatId))
