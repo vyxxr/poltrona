@@ -63,6 +63,14 @@ public class Reservation {
         status = ReservationStatus.CANCELLED;
     }
 
+    /** BR05, BR06, BR12: only an active reservation can start a payment, always for its total. */
+    public Money amountToPayAt(Instant now) {
+        if (!isActiveAt(now)) {
+            throw new ReservationStatusException("Reservation " + id + " can no longer be paid");
+        }
+        return totalAmount();
+    }
+
     /** BR11: a captured payment confirms a pending reservation, even if it arrives after the deadline. */
     public void confirm() {
         requirePending();

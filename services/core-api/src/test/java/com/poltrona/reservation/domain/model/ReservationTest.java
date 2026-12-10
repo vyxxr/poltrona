@@ -97,6 +97,31 @@ class ReservationTest {
     }
 
     @Test
+    void activeReservationCanBePaidForItsTotal() {
+        Reservation reservation = hold(items(2));
+
+        assertThat(reservation.amountToPayAt(BEFORE_DEADLINE)).isEqualTo(Money.ofCents(7200));
+    }
+
+    @Test
+    void overdueReservationCannotBePaidEvenBeforeItIsExpired() {
+        Reservation reservation = hold(items(1));
+
+        assertThatThrownBy(() -> reservation.amountToPayAt(DEADLINE))
+                .isInstanceOf(ReservationStatusException.class);
+        assertThat(reservation.status()).isEqualTo(ReservationStatus.PENDING);
+    }
+
+    @Test
+    void cancelledReservationCannotBePaid() {
+        Reservation reservation = hold(items(1));
+        reservation.cancel(BEFORE_DEADLINE);
+
+        assertThatThrownBy(() -> reservation.amountToPayAt(BEFORE_DEADLINE))
+                .isInstanceOf(ReservationStatusException.class);
+    }
+
+    @Test
     void confirmsAPendingReservationEvenAfterTheDeadline() {
         Reservation reservation = hold(items(1));
 
