@@ -25,7 +25,8 @@ class InMemoryReservationRepository implements ReservationRepository {
                         && reservation.status() == ReservationStatus.PENDING);
     }
 
-    Optional<Reservation> findById(UUID id) {
+    @Override
+    public Optional<Reservation> findById(UUID id) {
         return Optional.ofNullable(reservations.get(id));
     }
 }
