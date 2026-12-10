@@ -21,6 +21,13 @@ class InMemoryPaymentRepository implements PaymentRepository {
         return Optional.ofNullable(paymentByReservation.get(reservationId));
     }
 
+    @Override
+    public Optional<Payment> findByExternalReference(String externalReference) {
+        return paymentByReservation.values().stream()
+                .filter(payment -> payment.externalReference().equals(externalReference))
+                .findFirst();
+    }
+
     int count() {
         return paymentByReservation.size();
     }

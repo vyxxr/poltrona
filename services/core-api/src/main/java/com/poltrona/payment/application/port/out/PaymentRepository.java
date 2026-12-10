@@ -9,4 +9,6 @@ public interface PaymentRepository {
     void save(Payment payment);
 
     Optional<Payment> findByReservationId(UUID reservationId);
+
+    Optional<Payment> findByExternalReference(String externalReference);
 }

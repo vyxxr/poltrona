@@ -13,12 +13,12 @@ Each phase ends with something working and demonstrable.
 - [x] Business rules defined (BR01–BR24)
 - [x] Environment: `mise.toml`, `.gitignore`, `.editorconfig`, `.env.example`
 
-## Phase 1: Domain (hexagonal, no infrastructure)
+## Phase 1: Domain (hexagonal, no infrastructure) ✅ complete
 - [x] Multi-module Maven project: root `pom.xml` aggregating `services/core-api` (the BFF joins in Phase 3)
 - [x] Domain model with unit tests (BR01–BR09, BR14, BR20–BR23)
 - [x] `RoomLayoutParser` (room layout as text → seats) with tests
-- [ ] Use cases and ports
-- [ ] In-memory adapters to test the use cases
+- [x] Use cases and ports (the write side; read use cases come with the controllers in Phase 2)
+- [x] In-memory adapters to test the use cases
 - [x] ArchUnit test for the dependency rules: layers, adapters and Stripe SDK and module boundaries (rules 1, 2, 3, 4 and 6 of [05](05-architecture.md#dependency-rules-checked-by-archunit)); the outbox rule (5) comes with the outbox in Phase 4
 
 ## Phase 2: Persistence and API
@@ -28,6 +28,7 @@ Each phase ends with something working and demonstrable.
 - [x] Validate the `region=BR` filter of `now_playing` with the real key (validated on 2026-12-08)
 - [ ] Showtime schedule generator (`demo-schedule` profile, FR15)
 - [ ] Optimistic locking on `showtime_seat` (`@Version`)
+- [ ] Read use cases: movies now playing, a movie's showtimes, seat map, my reservations, reservation status
 - [ ] REST controllers + Problem Details
 - [ ] **Concurrency test** (NFR01/NFR02) with Testcontainers
 
