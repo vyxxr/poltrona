@@ -60,6 +60,7 @@ Each phase ends with something working and demonstrable.
 
 ## Future: Pix
 - [ ] Mercado Pago adapter (Pix) behind the same `PaymentGateway` port + ADR on refunds for late payments
+- [ ] Add `refund()` and `supportsDeferredCapture()` to `PaymentGateway` (ADR 0013); left out until a provider without deferred capture needs them
 
 ## Phase 5: Docker + Kubernetes
 - [ ] Multi-stage Dockerfiles
