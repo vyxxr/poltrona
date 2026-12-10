@@ -42,9 +42,13 @@ public class ShowtimeSeat {
         this.status = ShowtimeSeatStatus.SOLD;
     }
 
+    public boolean isHeldBy(UUID reservationId) {
+        return status == ShowtimeSeatStatus.HELD && reservationId.equals(this.reservationId);
+    }
+
     // Guards against a late or duplicate message from an old reservation touching a seat it no longer holds.
     private void requireHeldBy(UUID reservationId) {
-        if (status != ShowtimeSeatStatus.HELD || !reservationId.equals(this.reservationId)) {
+        if (!isHeldBy(reservationId)) {
             throw new IllegalStateException("Seat " + id + " is not held by reservation " + reservationId);
         }
     }

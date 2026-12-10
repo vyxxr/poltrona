@@ -60,6 +60,13 @@ public class Showtime {
         requestedSeats.forEach(seat -> seat.hold(reservationId));
     }
 
+    /** Releases the seats still held by the reservation; does nothing if it holds none (repeated cancellation or expiration). */
+    public void releaseSeatsOf(UUID reservationId) {
+        seats.stream()
+                .filter(seat -> seat.isHeldBy(reservationId))
+                .forEach(seat -> seat.release(reservationId));
+    }
+
     private ShowtimeSeat seat(UUID showtimeSeatId) {
         return seats.stream()
                 .filter(seat -> seat.id().equals(showtimeSeatId))
