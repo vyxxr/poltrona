@@ -45,6 +45,12 @@ public class Reservation {
                 now, now.plus(HOLD_TIME), ReservationStatus.PENDING);
     }
 
+    /** Rebuilds a reservation as it was saved. */
+    public static Reservation restore(UUID id, UUID buyerId, UUID showtimeId, List<ReservationItem> items,
+                                      Instant createdAt, Instant expiresAt, ReservationStatus status) {
+        return new Reservation(id, buyerId, showtimeId, items, createdAt, expiresAt, status);
+    }
+
     /** BR06: past the deadline the reservation is no longer active, even before it is marked as expired. */
     public boolean isActiveAt(Instant now) {
         return status == ReservationStatus.PENDING && now.isBefore(expiresAt);
