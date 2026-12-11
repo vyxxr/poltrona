@@ -22,6 +22,11 @@ public class ShowtimeSeat {
         return new ShowtimeSeat(UUID.randomUUID(), seatId, ShowtimeSeatStatus.AVAILABLE, null);
     }
 
+    /** Rebuilds a seat as it was saved; {@code reservationId} is null when the seat is available. */
+    public static ShowtimeSeat restore(UUID id, UUID seatId, ShowtimeSeatStatus status, UUID reservationId) {
+        return new ShowtimeSeat(id, seatId, status, reservationId);
+    }
+
     /** BR01: only an available seat can be held. */
     public void hold(UUID reservationId) {
         if (status != ShowtimeSeatStatus.AVAILABLE) {

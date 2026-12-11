@@ -50,6 +50,12 @@ public class Showtime {
         return new Showtime(UUID.randomUUID(), movieId, room.id(), startsAt, endsAt, format, audio, price, seats);
     }
 
+    /** Rebuilds a showtime already scheduled, as it was saved. */
+    public static Showtime restore(UUID id, UUID movieId, UUID roomId, Instant startsAt, Instant endsAt,
+                                   ShowtimeFormat format, AudioType audio, Money price, List<ShowtimeSeat> seats) {
+        return new Showtime(id, movieId, roomId, startsAt, endsAt, format, audio, price, seats);
+    }
+
     /** BR09, BR02, BR01: holds every requested seat, or none if any of them cannot be held. */
     public void hold(List<UUID> showtimeSeatIds, UUID reservationId, Instant now) {
         if (!isOpenForSalesAt(now)) {
