@@ -30,6 +30,12 @@ public class Payment {
                 PaymentStatus.CREATED);
     }
 
+    /** Rebuilds a payment as it was saved. */
+    public static Payment restore(UUID id, UUID reservationId, String provider, String externalReference,
+                                  Money amount, PaymentStatus status) {
+        return new Payment(id, reservationId, provider, externalReference, amount, status);
+    }
+
     public void decline() {
         moveTo(PaymentStatus.DECLINED, PaymentStatus.CREATED);
     }
