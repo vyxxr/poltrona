@@ -1,3 +1,10 @@
 spring:
   application:
     name: core-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${POSTGRES_DB:poltrona}
+    username: ${POSTGRES_USER:poltrona}
+    password: ${POSTGRES_PASSWORD:poltrona}
+  jpa:
+    hibernate:
+      ddl-auto: validate
