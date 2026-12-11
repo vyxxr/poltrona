@@ -23,7 +23,7 @@ Each phase ends with something working and demonstrable.
 
 ## Phase 2: Persistence and API
 - [x] `docker-compose` with Postgres
-- [ ] JPA adapter + Flyway (migrations + seed of cinemas and room layouts)
+- [x] JPA adapter + Flyway (migrations + seed of cinemas and room layouts)
 - [ ] `MovieCatalogProvider` port: TMDB adapter + fixture adapter + synchronization job (ADR 0016)
 - [x] Validate the `region=BR` filter of `now_playing` with the real key (validated on 2026-12-08)
 - [ ] Showtime schedule generator (`demo-schedule` profile, FR15)

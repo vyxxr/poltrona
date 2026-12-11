@@ -8,3 +8,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+  flyway:
+    locations:
+      - classpath:db/migration
+      - classpath:com/poltrona/catalog/adapter/out/persistence/seed

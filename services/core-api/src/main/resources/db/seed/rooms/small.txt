@@ -1,0 +1,7 @@
+# Small room (50 seats) - screen at the top
+A  _SSSSSSSS_
+B  _SSSSSSSS_
+C  _SSSSSSSS_
+D  _SSSSSSSS_
+E  _SSSSSSSS_
+F  WCSSSSSSCW
