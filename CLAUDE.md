@@ -6,6 +6,15 @@ Poltrona: movie ticketing with temporary seat holds. Study/portfolio project. Se
 
 The [roadmap](docs/09-roadmap.md) is the source of truth for progress: the current phase is the first one with unchecked items. Read it before starting work so changes fit that phase, and tick items off in the same commit that completes them.
 
+**In progress: the `MovieCatalogProvider` item (Phase 2, ADR 0016).** It is split into steps, one commit each. Remove this block when the item is ticked.
+
+- [x] 1. `Movie` domain model.
+- [ ] 2. `MovieCatalogProvider` out port (`nowPlaying()` returning `MovieDetails`), `MovieRepository` (`findByTmdbId`, `findInTheaters`, `save`) and `SyncMoviesUseCase`. The use case upserts by `tmdbId` with `refresh` / `nowPlaying`, and calls `leaveTheaters` on in-theater movies missing from the list (BR24). Provider failures propagate, and the job logs them. Tested with fakes.
+- [ ] 3. JPA adapter for `MovieRepository` (the `movie` table is in V1).
+- [ ] 4. Fixture adapter (JSON), used when there is no `TMDB_API_KEY`.
+- [ ] 5. TMDB adapter.
+- [ ] 6. Sync job at startup and once a day. This step ticks the roadmap item.
+
 ## How we work
 
 The goal of this project is learning. The owner follows every step of development, so the code must be easy for a human to read, understand and maintain.
