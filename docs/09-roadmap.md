@@ -22,7 +22,7 @@ Each phase ends with something working and demonstrable.
 - [x] ArchUnit test for the dependency rules: layers, adapters and Stripe SDK and module boundaries (rules 1, 2, 3, 4 and 6 of [05](05-architecture.md#dependency-rules-checked-by-archunit)); the outbox rule (5) comes with the outbox in Phase 4
 
 ## Phase 2: Persistence and API
-- [ ] `docker-compose` with Postgres
+- [x] `docker-compose` with Postgres
 - [ ] JPA adapter + Flyway (migrations + seed of cinemas and room layouts)
 - [ ] `MovieCatalogProvider` port: TMDB adapter + fixture adapter + synchronization job (ADR 0016)
 - [x] Validate the `region=BR` filter of `now_playing` with the real key (validated on 2026-12-08)
