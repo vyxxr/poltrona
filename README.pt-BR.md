@@ -28,4 +28,6 @@ Toda a documentação fica em [`docs/`](docs/README.md): requisitos, domínio, a
 
 ✅ Fase 0 concluída: documentação e definição do projeto.
 
-🚧 Em andamento: Fase 1, domínio e casos de uso ([roadmap](docs/09-roadmap.md)).
+✅ Fase 1 concluída: domínio e casos de uso.
+
+🚧 Em andamento: Fase 2, persistência e API ([roadmap](docs/09-roadmap.md)).
